@@ -1,0 +1,47 @@
+:root {
+    --reef-orange: #ff8415;
+    --reef-green: #4baf0b;
+    --reef-grey: #6d6e71;
+    --reef-surface: #ffffff;
+    --reef-background: #fbfbfb;
+    --reef-muted: #5f6b71;
+    --reef-border: #e6e6e6;
+}
+
+body {
+    background: radial-gradient(circle at top left, rgba(255, 132, 21, 0.12), transparent 32%),
+                radial-gradient(circle at top right, rgba(75, 175, 11, 0.12), transparent 30%),
+                var(--reef-background);
+    color: var(--reef-grey);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header,
+.block,
+.product-item,
+.item-box,
+.news-item,
+.blog-post,
+.category-item,
+.footer .block {
+    background: var(--reef-surface);
+    border: 1px solid var(--reef-border);
+    border-radius: 18px;
+}
+
+.button-1,
+.button-2,
+.btn,
+.product-box-add-to-cart-button {
+    background: var(--reef-orange);
+    border-color: var(--reef-orange);
+    color: #fff;
+}
+
+.button-1:hover,
+.button-2:hover,
+.btn:hover,
+.product-box-add-to-cart-button:hover {
+    background: var(--reef-green);
+    border-color: var(--reef-green);
+}

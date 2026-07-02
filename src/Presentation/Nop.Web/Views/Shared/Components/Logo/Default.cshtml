@@ -1,4 +1,11 @@
 ﻿@model LogoModel
 <a href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)">
-    <img alt="@Model.StoreName" src="@Model.LogoPath">
+    @if (!string.IsNullOrEmpty(Model.LogoPath) && !Model.LogoPath.EndsWith("logo.png", System.StringComparison.OrdinalIgnoreCase))
+    {
+        <img alt="@Model.StoreName" src="@Model.LogoPath">
+    }
+    else
+    {
+        <img alt="@Model.StoreName" src="~/Themes/Reefalain/Content/images/logo.svg" class="store-logo">
+    }
 </a>
