@@ -842,8 +842,6 @@ label, label + * {
 
 /*********** HEADER ***********/
 
-
-
 .admin-header-links {
   background-color: var(--dark-gray-color);
   text-align: center;
@@ -872,13 +870,7 @@ label, label + * {
   background-color: var(--gray-color);
 }
 
-.header {
-  position: relative;
-  z-index: 10;
-  width: 95%;
-  margin: auto;
-  text-align: center;
-}
+
 
 .header-upper {
   position: relative;
@@ -935,8 +927,6 @@ label, label + * {
   padding: 20px 0;
 }
 
-.header-links {
-}
 
 .header-links ul {
   font-size: 0;
@@ -974,39 +964,18 @@ label, label + * {
   padding: 0 0 0 5px;
 }
 
-.header-lower {
-  position: relative;
-  z-index: 0;
-  padding: 35px 0;
+.header-lower{
+  max-width:1400px;
+  margin:0 auto;
+  padding:15px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:nowrap;
 }
 
-.header-logo {
-  margin: 0 0 16px;
-  text-align: center;
-  background: transparent !important;
-  padding: 0 !important;
-  border: none !important;
-  box-shadow: none !important;
-}
 
-.header-logo a,
-.header-logo-link {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.15rem;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  transition: transform 0.2s ease;
-}
-
-.logo-placeholder {
-  display: none;
-}
 
 .logo-text {
   font-size: 18px;
@@ -1017,18 +986,56 @@ label, label + * {
   text-align: center;
 }
 
-.header-logo a:hover,
-.header-logo-link:hover {
-  transform: translateY(-2px);
+
+.header-search{
+    flex: 1;
+    margin: 0 20px;
+    max-width: 600px;
 }
 
-.header-logo a img,
-.header-logo-link img {
-  display: block;
-  max-width: 200px;
-  width: 100%;
-  height: auto;
-  min-height: 50px;
+.header-search form{
+    display:flex;
+}
+
+.header-search input{
+    width:100%;
+    height:44px;
+    border:1px solid #ddd;
+    padding:0 15px;
+}
+.header-search .search-box-button {
+  min-width: 120px;
+  padding: 0 15px;
+  background: #e67913;
+  color: #fff;
+  border: none;
+}
+
+.header-actions .header-links ul{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.header-actions .header-links li{
+    margin:0;
+    list-style:none;
+}
+.header-actions .header-links a{
+    color:#222;
+    font-size:14px;
+    text-decoration:none;
+}
+
+.header-actions .header-links a:hover{
+    color:#f16e0b;
+}
+
+#topcartlink{
+    width:auto;
+    margin:0;
+    background:none;
+    padding:0;
 }
 
 .store-logo {
@@ -1102,14 +1109,12 @@ label, label + * {
 }
 
 .header-upper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 0.75rem 0;
-  width: min(1260px, calc(100% - 40px));
-  margin: 0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 30px;
+  border-bottom:1px solid #ddd;
+  flex-wrap:nowrap;
 }
 
 .header-links span,
@@ -1218,195 +1223,14 @@ input[type='submit']:hover {
 }
 
 .footer {
-  background-color: var(--gray-color);
-  color: #ffffff;
-}
-
-.footer a {
-  color: #ffffff;
-}
-
-.footer a:hover {
-  color: var(--success-green-color);
-}
-
-.search-box .search-box-text,
-.search-box .search-box-category,
-.newsletter-email input[type='email'],
-input[type='text'],
-input[type='email'],
-input[type='tel'],
-input[type='password'],
-textarea,
-select {
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
-  padding: 8px 10px;
-  background-color: #ffffff;
-  min-height: 36px;
-}
-
-.search-box .search-box-text,
-.search-box .search-box-category,
-input[type='text'],
-input[type='email'],
-input[type='tel'],
-input[type='password'],
-textarea,
-select {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-box .search-box-text:focus,
-.search-box .search-box-category:focus,
-.newsletter-email input[type='email']:focus,
-input[type='text']:focus,
-input[type='email']:focus,
-input[type='tel']:focus,
-input[type='password']:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--accent-blue-color);
-  box-shadow: 0 0 0 2px rgba(255, 132, 21, 0.1);
-  outline: none;
-}
-
-.reef-logo-main {
-  display: block;
-  font-size: 1.8rem;
-  letter-spacing: -0.04em;
-}
-
-.reef-logo-accent {
-  display: block;
-  font-size: 1.35rem;
-  color: #ff8415;
-}
-
-.reef-logo-tag {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: 0.85rem;
-  color: #6d6e71;
-  text-transform: uppercase;
-  letter-spacing: 0.24em;
-}
-
-.search-box form {
-  display: flex;
-  flex-flow: row wrap;
-  justify-content: center;
-  gap: 10px 0;
-}
-
-.search-box input.search-box-text {
-  width: 200px;
-  height: 36px;
-  margin: 0 -1px 0 0;
-}
-
-.search-box .search-box-category {
-  height: 36px;
-}
-
-.search-box .search-box-button {
-  min-width: 86px;
-  height: 36px;
-  border: none;
-  background-color: var(--accent-blue-color);
-  padding: 0 15px;
-  text-align: center;
-  color: #fff;
-  text-transform: uppercase;
-}
-
-.search-box .search-box-button:hover,
-.search-box .search-box-button:focus {
-  background-color: var(--accent-blue-active-color);
-}
-
-.search-box .ui-autocomplete-loading {
-  background: #fff url('../images/ajax-loader-small.gif') right center no-repeat;
-}
-
-.search-box-item {
-  display: flex;
-  justify-content: space-between;
-}
-
-.search-box-item .search-box-remove {
-  padding: 15px;
-}
-
-.search-box-item .search-box-link {
-  flex-grow: 1;
-}
-
-.ui-helper-hidden-accessible {
-  display: none !important;
-}
-
-.ui-autocomplete {
-  width: 285px !important;
-  border: 1px solid #ddd;
-  border-top: none;
-  overflow: hidden;
-  background-color: #fff;
-  text-align: left;
-  /*override jQuery UI styles, do not delete doubled properties*/
-  border-radius: 0;
-  padding: 0;
-  font: normal 14px Arial, Helvetica, sans-serif;
-}
-
-.ui-autocomplete li {
-  border-top: 1px solid #ddd;
-}
-
-.ui-autocomplete li:first-child {
-  border-top: none;
-}
-
-.ui-autocomplete a {
-  display: block;
-  padding: 15px;
-  font-size: 14px;
-  /*override jQuery UI styles, do not delete doubled properties*/
-  margin: 0 !important;
-  border: none !important;
-  border-radius: 0 !important;
-  background: none !important;
-  padding: 15px !important;
-  line-height: normal !important;
-  color: var(--gray-color) !important;
-}
-
-.ui-autocomplete a:hover,
-.ui-autocomplete a:focus,
-.ui-autocomplete a.ui-state-focus {
-  background-color: #f6f6f6 !important;
-}
-
-.ui-autocomplete img {
-  display: none;
-  min-width: 20px;
-  margin: 0 10px 0 0;
-  vertical-align: middle;
-}
-
-
-/*********** FOOTER ***********/
-
-
-.footer {
-  background-color: #6d6e71;
+  background-color: #eee;
   text-align: center;
 }
 
 .footer-upper {
   width: 95%;
   margin-inline: auto;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #ddd;
   overflow: hidden;
   padding-block: 40px;
   display: flex;
@@ -1417,12 +1241,11 @@ select:focus {
 
 .footer-block .title {
   margin: 0 0 1px;
-  background: transparent;
+  background: var(--accent-blue-color) url('../images/toggle-white.png') right center no-repeat;
   padding: 10px 15px;
   font-size: 20px;
-  color: #ffffff;
+  color: #fff;
   cursor: pointer;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .follow-us {
@@ -1436,13 +1259,13 @@ select:focus {
 .follow-us .title {
   margin: 0 0 10px;
   background: none;
-  color: #ffffff;
+  color: var(--dark-gray-color);
   cursor: auto;
 }
 
 .follow-us .social ul {
   margin: 0 0 30px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #ddd;
   padding: 0 0 30px;
   font-size: 0;
 }
@@ -1456,7 +1279,7 @@ select:focus {
   display: block;
   width: 38px;
   height: 38px;
-  background: transparent;
+  background: url('../images/social-sprite.png') no-repeat;
   font-size: 0;
 }
 
@@ -6829,10 +6652,9 @@ select:focus {
 
 
   .header-selectors-wrapper > div {
-    display: inline-block;
-    width: 30%;
-    margin: 10px auto;
-  }
+  display: inline-block;
+  margin: 5px 10px;
+}
 
   .search-box input.search-box-text {
     width: 280px;
@@ -8486,29 +8308,6 @@ select:focus {
   .inputs.accept-consent label {
     width: auto;
   }
-
-
-  /*** HEADER ***/
-
-
-  .header {
-    width: 1200px;
-  }
-
-
-  /*** FOOTER ***/
-
-
-  .footer-upper {
-    width: 1200px;
-    padding: 35px 30px 20px;
-  }
-
-  .footer-lower {
-    width: 1200px;
-    padding: 25px 20px;
-  }
-
 
   /*** PRODUCT REVIEWS ***/
 
