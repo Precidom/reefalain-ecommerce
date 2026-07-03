@@ -31,6 +31,17 @@
                 </div>
                 <div class="form-group row">
                     <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="ApiRegionId_OverrideForStore" asp-input="ApiRegionId" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="ApiRegionId" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-select asp-for="ApiRegionId" asp-items="Model.ApiRegionValues" />
+                        <span asp-validation-for="ApiRegionId"></span>
+                        <small class="form-text text-muted">Choose the region matching your Tabby merchant account's operating country - this determines which Tabby API host requests are sent to.</small>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
                         <nop-override-store-checkbox asp-for="PublicKey_OverrideForStore" asp-input="PublicKey" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
                         <nop-label asp-for="PublicKey" />
                     </div>

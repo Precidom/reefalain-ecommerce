@@ -227,6 +227,7 @@ public class TabbyPaymentMethod : BasePlugin, IPaymentMethod
         await _settingService.SaveSettingAsync(new TabbySettings
         {
             UseSandbox = true,
+            ApiRegion = Domain.ApiRegion.Gulf,
             CaptureType = CaptureType.Automatic,
             UseWebhooks = true,
             WebhookSecret = Guid.NewGuid().ToString("N"),
@@ -243,10 +244,14 @@ public class TabbyPaymentMethod : BasePlugin, IPaymentMethod
         {
             ["Enums.Nop.Plugin.Payments.Tabby.Domain.CaptureType.Automatic"] = "Automatic (captured by Tabby right after authorization)",
             ["Enums.Nop.Plugin.Payments.Tabby.Domain.CaptureType.Manual"] = "Manual (captured by the store owner from the order details page)",
+            ["Enums.Nop.Plugin.Payments.Tabby.Domain.ApiRegion.Gulf"] = "UAE / Kuwait (api.tabby.ai)",
+            ["Enums.Nop.Plugin.Payments.Tabby.Domain.ApiRegion.Ksa"] = "Saudi Arabia - KSA (api.tabby.sa)",
 
             ["Plugins.Payments.Tabby.Configuration"] = "Configuration",
             ["Plugins.Payments.Tabby.Fields.UseSandbox"] = "Use sandbox (test) environment",
             ["Plugins.Payments.Tabby.Fields.UseSandbox.Hint"] = "Determine whether to use Tabby test API keys (pk_test_.../sk_test_...) for testing purposes.",
+            ["Plugins.Payments.Tabby.Fields.ApiRegion"] = "API region",
+            ["Plugins.Payments.Tabby.Fields.ApiRegion.Hint"] = "Choose the Tabby API host matching your merchant account's operating country.",
             ["Plugins.Payments.Tabby.Fields.PublicKey"] = "Public key",
             ["Plugins.Payments.Tabby.Fields.PublicKey.Hint"] = "Enter your Tabby public key (starts with pk_test_ or pk_live_). Used to create checkout sessions.",
             ["Plugins.Payments.Tabby.Fields.PublicKey.Required"] = "Public key is required",

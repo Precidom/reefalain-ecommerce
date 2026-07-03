@@ -58,6 +58,7 @@ public class TabbyController : BasePluginController
         var model = new ConfigurationModel
         {
             UseSandbox = settings.UseSandbox,
+            ApiRegionId = (int)settings.ApiRegion,
             PublicKey = settings.PublicKey,
             SecretKey = settings.SecretKey,
             MerchantCode = settings.MerchantCode,
@@ -81,9 +82,21 @@ public class TabbyController : BasePluginController
             Value = ((int)CaptureType.Manual).ToString()
         });
 
+        model.ApiRegionValues.Add(new()
+        {
+            Text = await _localizationService.GetLocalizedEnumAsync(ApiRegion.Gulf),
+            Value = ((int)ApiRegion.Gulf).ToString()
+        });
+        model.ApiRegionValues.Add(new()
+        {
+            Text = await _localizationService.GetLocalizedEnumAsync(ApiRegion.Ksa),
+            Value = ((int)ApiRegion.Ksa).ToString()
+        });
+
         if (storeScope > 0)
         {
             model.UseSandbox_OverrideForStore = await _settingService.SettingExistsAsync(settings, setting => setting.UseSandbox, storeScope);
+            model.ApiRegionId_OverrideForStore = await _settingService.SettingExistsAsync(settings, setting => setting.ApiRegion, storeScope);
             model.PublicKey_OverrideForStore = await _settingService.SettingExistsAsync(settings, setting => setting.PublicKey, storeScope);
             model.SecretKey_OverrideForStore = await _settingService.SettingExistsAsync(settings, setting => setting.SecretKey, storeScope);
             model.MerchantCode_OverrideForStore = await _settingService.SettingExistsAsync(settings, setting => setting.MerchantCode, storeScope);
@@ -106,6 +119,7 @@ public class TabbyController : BasePluginController
         var settings = await _settingService.LoadSettingAsync<TabbySettings>(storeScope);
 
         settings.UseSandbox = model.UseSandbox;
+        settings.ApiRegion = (ApiRegion)model.ApiRegionId;
         settings.PublicKey = model.PublicKey;
         settings.SecretKey = model.SecretKey;
         settings.MerchantCode = model.MerchantCode;
@@ -125,6 +139,7 @@ public class TabbyController : BasePluginController
         }
 
         await saveAsync(x => x.UseSandbox, model.UseSandbox_OverrideForStore);
+        await saveAsync(x => x.ApiRegion, model.ApiRegionId_OverrideForStore);
         await saveAsync(x => x.PublicKey, model.PublicKey_OverrideForStore);
         await saveAsync(x => x.SecretKey, model.SecretKey_OverrideForStore);
         await saveAsync(x => x.MerchantCode, model.MerchantCode_OverrideForStore);

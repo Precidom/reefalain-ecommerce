@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using Nop.Core.Domain.Orders;
-using OrderItem = Nop.Plugin.Payments.Tabby.Services.Api.Models.OrderItem;
-using Nop.Plugin.Payments.Tabby.Services.Api.Models;
+using ApiModels = Nop.Plugin.Payments.Tabby.Services.Api.Models;
+using ApiOrderItem = Nop.Plugin.Payments.Tabby.Services.Api.Models.OrderItem;
 using Nop.Services.Catalog;
 using Nop.Services.Common;
 using Nop.Services.Logging;
@@ -93,11 +93,11 @@ public class TabbyService
             return (null, null, await LogErrorAsync("Plugin is not configured"));
 
         var orderItems = await _orderService.GetOrderItemsAsync(order.Id);
-        var items = new List<OrderItem>();
+        var items = new List<ApiOrderItem>();
         foreach (var orderItem in orderItems)
         {
             var product = await _productService.GetProductByIdAsync(orderItem.ProductId);
-            items.Add(new OrderItem
+            items.Add(new ApiOrderItem
             {
                 Title = product?.Name ?? $"Product #{orderItem.ProductId}",
                 Quantity = orderItem.Quantity,
@@ -112,36 +112,36 @@ public class TabbyService
             ? await _addressService.GetAddressByIdAsync(order.ShippingAddressId.Value)
             : billingAddress;
 
-        var request = new CreateSessionRequest
+        var request = new ApiModels.CreateSessionRequest
         {
             MerchantCode = settings.MerchantCode,
             Lang = string.IsNullOrEmpty(languageCode) ? "en" : languageCode,
-            MerchantUrls = new MerchantUrls
+            MerchantUrls = new ApiModels.MerchantUrls
             {
                 Success = successUrl,
                 Cancel = cancelUrl,
                 Failure = failureUrl
             },
-            Payment = new PaymentPayload
+            Payment = new ApiModels.PaymentPayload
             {
                 Amount = FormatAmount(order.OrderTotal, order.CustomerCurrencyCode),
                 Currency = order.CustomerCurrencyCode,
                 Description = $"Order #{order.CustomOrderNumber}",
-                Buyer = new Buyer
+                Buyer = new ApiModels.Buyer
                 {
                     Email = billingAddress?.Email,
                     Name = $"{billingAddress?.FirstName} {billingAddress?.LastName}".Trim(),
                     Phone = billingAddress?.PhoneNumber
                 },
                 ShippingAddress = shippingAddress != null
-                    ? new ShippingAddress
+                    ? new ApiModels.ShippingAddress
                     {
                         City = shippingAddress.City,
                         Address = $"{shippingAddress.Address1} {shippingAddress.Address2}".Trim(),
                         Zip = shippingAddress.ZipPostalCode
                     }
                     : null,
-                Order = new TabbyOrder
+                Order = new ApiModels.TabbyOrder
                 {
                     ReferenceId = order.CustomOrderNumber,
                     Items = items,
@@ -153,7 +153,7 @@ public class TabbyService
             }
         };
 
-        var (response, error) = await _httpClient.CreateSessionAsync(request, settings.PublicKey);
+        (ApiModels.CreateSessionResponse response, string error) = await _httpClient.CreateSessionAsync(request, settings.PublicKey, TabbyDefaults.GetServiceUrl(settings.ApiRegion));
         if (!string.IsNullOrEmpty(error))
             return (null, null, await LogErrorAsync(error));
 
@@ -185,12 +185,12 @@ public class TabbyService
     /// <summary>
     /// Retrieve the current status of a payment from Tabby
     /// </summary>
-    public async Task<(Payment Payment, string Error)> GetPaymentAsync(TabbySettings settings, string paymentId)
+    public async Task<(ApiModels.Payment Payment, string Error)> GetPaymentAsync(TabbySettings settings, string paymentId)
     {
         if (string.IsNullOrEmpty(paymentId))
             return (null, await LogErrorAsync("Payment identifier is empty"));
 
-        var (response, error) = await _httpClient.GetPaymentAsync(paymentId, settings.SecretKey);
+        (ApiModels.Payment response, string error) = await _httpClient.GetPaymentAsync(paymentId, settings.SecretKey, TabbyDefaults.GetServiceUrl(settings.ApiRegion));
         if (!string.IsNullOrEmpty(error))
             return (null, await LogErrorAsync(error));
 
@@ -208,13 +208,13 @@ public class TabbyService
 
         var captureAmount = amount ?? order.OrderTotal;
 
-        var request = new CaptureRequest
+        var request = new ApiModels.CaptureRequest
         {
             Amount = FormatAmount(captureAmount, order.CustomerCurrencyCode),
             ReferenceId = $"capture-{order.CustomOrderNumber}-{DateTime.UtcNow:yyyyMMddHHmmss}"
         };
 
-        var (response, error) = await _httpClient.CapturePaymentAsync(paymentId, request, settings.SecretKey);
+        (ApiModels.ActionResponse response, string error) = await _httpClient.CapturePaymentAsync(paymentId, request, settings.SecretKey, TabbyDefaults.GetServiceUrl(settings.ApiRegion));
         if (!string.IsNullOrEmpty(error))
             return (false, await LogErrorAsync(error));
 
@@ -232,13 +232,13 @@ public class TabbyService
 
         var refundAmount = amount ?? order.OrderTotal;
 
-        var request = new RefundRequest
+        var request = new ApiModels.RefundRequest
         {
             Amount = FormatAmount(refundAmount, order.CustomerCurrencyCode),
             ReferenceId = $"refund-{order.CustomOrderNumber}-{DateTime.UtcNow:yyyyMMddHHmmss}"
         };
 
-        var (response, error) = await _httpClient.RefundPaymentAsync(paymentId, request, settings.SecretKey);
+        (ApiModels.ActionResponse response, string error) = await _httpClient.RefundPaymentAsync(paymentId, request, settings.SecretKey, TabbyDefaults.GetServiceUrl(settings.ApiRegion));
         if (!string.IsNullOrEmpty(error))
             return (false, await LogErrorAsync(error));
 
@@ -254,7 +254,7 @@ public class TabbyService
         if (string.IsNullOrEmpty(paymentId))
             return (false, await LogErrorAsync("Order has no associated Tabby payment"));
 
-        var (response, error) = await _httpClient.ClosePaymentAsync(paymentId, settings.SecretKey);
+        (ApiModels.ActionResponse response, string error) = await _httpClient.ClosePaymentAsync(paymentId, settings.SecretKey, TabbyDefaults.GetServiceUrl(settings.ApiRegion));
         if (!string.IsNullOrEmpty(error))
             return (false, await LogErrorAsync(error));
 
@@ -269,18 +269,18 @@ public class TabbyService
         if (!IsConfigured(settings))
             return (null, await LogErrorAsync("Plugin is not configured"));
 
-        var request = new RegisterWebhookRequest
+        var request = new ApiModels.RegisterWebhookRequest
         {
             Url = webhookUrl,
             IsTest = settings.UseSandbox,
-            Header = new WebhookHeader
+            Header = new ApiModels.WebhookHeader
             {
                 Title = TabbyDefaults.WebhookHeaderName,
                 Value = settings.WebhookSecret
             }
         };
 
-        var (response, error) = await _httpClient.RegisterWebhookAsync(request, settings.SecretKey);
+        (ApiModels.RegisterWebhookResponse response, string error) = await _httpClient.RegisterWebhookAsync(request, settings.SecretKey, TabbyDefaults.GetWebhookManagementUrl(settings.ApiRegion));
         if (!string.IsNullOrEmpty(error))
             return (null, await LogErrorAsync(error));
 
@@ -295,7 +295,7 @@ public class TabbyService
         if (string.IsNullOrEmpty(settings?.WebhookId) || string.IsNullOrEmpty(settings?.SecretKey))
             return null;
 
-        var (_, error) = await _httpClient.DeleteWebhookAsync(settings.WebhookId, settings.SecretKey);
+        var (_, error) = await _httpClient.DeleteWebhookAsync(settings.WebhookId, settings.SecretKey, TabbyDefaults.GetWebhookManagementUrl(settings.ApiRegion));
         if (!string.IsNullOrEmpty(error))
             return await LogErrorAsync(error);
 

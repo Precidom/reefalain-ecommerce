@@ -14,6 +14,11 @@ public class TabbySettings : ISettings
     public bool UseSandbox { get; set; }
 
     /// <summary>
+    /// Gets or sets the Tabby API region (determines which regional API host requests are sent to)
+    /// </summary>
+    public ApiRegion ApiRegion { get; set; }
+
+    /// <summary>
     /// Gets or sets the Tabby public key (used to create checkout sessions)
     /// </summary>
     public string PublicKey { get; set; }

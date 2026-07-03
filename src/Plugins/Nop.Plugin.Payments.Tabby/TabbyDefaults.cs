@@ -16,15 +16,18 @@ public class TabbyDefaults
     public static string PaymentIdAttribute => "TabbyPaymentId";
 
     /// <summary>
-    /// Gets the base service URL (production and sandbox share the same host; the environment
-    /// is determined by whether test ("pk_test_"/"sk_test_") or live API keys are used)
+    /// Gets the base service URL for the given API region (production and sandbox share the same host;
+    /// the environment is determined by whether test ("pk_test_"/"sk_test_") or live API keys are used).
+    /// Tabby uses region-specific hosts: api.tabby.ai for UAE/Kuwait, api.tabby.sa for KSA.
     /// </summary>
-    public static string ServiceUrl => "https://api.tabby.ai/api/v2/";
+    public static string GetServiceUrl(Domain.ApiRegion region) =>
+        region == Domain.ApiRegion.Ksa ? "https://api.tabby.sa/api/v2/" : "https://api.tabby.ai/api/v2/";
 
     /// <summary>
-    /// Gets the base URL used for webhook management endpoints (v1)
+    /// Gets the base URL used for webhook management endpoints (v1) for the given API region
     /// </summary>
-    public static string WebhookManagementUrl => "https://api.tabby.ai/api/v1/";
+    public static string GetWebhookManagementUrl(Domain.ApiRegion region) =>
+        region == Domain.ApiRegion.Ksa ? "https://api.tabby.sa/api/v1/" : "https://api.tabby.ai/api/v1/";
 
     /// <summary>
     /// Gets a default period (in seconds) before a request to Tabby times out

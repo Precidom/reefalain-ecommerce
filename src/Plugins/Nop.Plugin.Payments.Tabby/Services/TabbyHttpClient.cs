@@ -91,57 +91,57 @@ public class TabbyHttpClient
     /// <summary>
     /// Create a checkout session
     /// </summary>
-    public Task<(CreateSessionResponse Response, string Error)> CreateSessionAsync(CreateSessionRequest request, string publicKey)
+    public Task<(CreateSessionResponse Response, string Error)> CreateSessionAsync(CreateSessionRequest request, string publicKey, string baseUrl)
     {
-        return SendAsync<CreateSessionResponse>(HttpMethod.Post, TabbyDefaults.ServiceUrl, "checkout", publicKey, request);
+        return SendAsync<CreateSessionResponse>(HttpMethod.Post, baseUrl, "checkout", publicKey, request);
     }
 
     /// <summary>
     /// Retrieve payment details
     /// </summary>
-    public Task<(Payment Response, string Error)> GetPaymentAsync(string paymentId, string secretKey)
+    public Task<(Payment Response, string Error)> GetPaymentAsync(string paymentId, string secretKey, string baseUrl)
     {
-        return SendAsync<Payment>(HttpMethod.Get, TabbyDefaults.ServiceUrl, $"payments/{Uri.EscapeDataString(paymentId)}", secretKey);
+        return SendAsync<Payment>(HttpMethod.Get, baseUrl, $"payments/{Uri.EscapeDataString(paymentId)}", secretKey);
     }
 
     /// <summary>
     /// Capture a payment (fully or partially)
     /// </summary>
-    public Task<(ActionResponse Response, string Error)> CapturePaymentAsync(string paymentId, CaptureRequest request, string secretKey)
+    public Task<(ActionResponse Response, string Error)> CapturePaymentAsync(string paymentId, CaptureRequest request, string secretKey, string baseUrl)
     {
-        return SendAsync<ActionResponse>(HttpMethod.Post, TabbyDefaults.ServiceUrl, $"payments/{Uri.EscapeDataString(paymentId)}/captures", secretKey, request);
+        return SendAsync<ActionResponse>(HttpMethod.Post, baseUrl, $"payments/{Uri.EscapeDataString(paymentId)}/captures", secretKey, request);
     }
 
     /// <summary>
     /// Refund a (captured) payment
     /// </summary>
-    public Task<(ActionResponse Response, string Error)> RefundPaymentAsync(string paymentId, RefundRequest request, string secretKey)
+    public Task<(ActionResponse Response, string Error)> RefundPaymentAsync(string paymentId, RefundRequest request, string secretKey, string baseUrl)
     {
-        return SendAsync<ActionResponse>(HttpMethod.Post, TabbyDefaults.ServiceUrl, $"payments/{Uri.EscapeDataString(paymentId)}/refunds", secretKey, request);
+        return SendAsync<ActionResponse>(HttpMethod.Post, baseUrl, $"payments/{Uri.EscapeDataString(paymentId)}/refunds", secretKey, request);
     }
 
     /// <summary>
     /// Close (void) a payment that has been authorized but not yet captured
     /// </summary>
-    public Task<(ActionResponse Response, string Error)> ClosePaymentAsync(string paymentId, string secretKey)
+    public Task<(ActionResponse Response, string Error)> ClosePaymentAsync(string paymentId, string secretKey, string baseUrl)
     {
-        return SendAsync<ActionResponse>(HttpMethod.Post, TabbyDefaults.ServiceUrl, $"payments/{Uri.EscapeDataString(paymentId)}/close", secretKey);
+        return SendAsync<ActionResponse>(HttpMethod.Post, baseUrl, $"payments/{Uri.EscapeDataString(paymentId)}/close", secretKey);
     }
 
     /// <summary>
     /// Register a webhook endpoint
     /// </summary>
-    public Task<(RegisterWebhookResponse Response, string Error)> RegisterWebhookAsync(RegisterWebhookRequest request, string secretKey)
+    public Task<(RegisterWebhookResponse Response, string Error)> RegisterWebhookAsync(RegisterWebhookRequest request, string secretKey, string webhookBaseUrl)
     {
-        return SendAsync<RegisterWebhookResponse>(HttpMethod.Post, TabbyDefaults.WebhookManagementUrl, "webhooks", secretKey, request);
+        return SendAsync<RegisterWebhookResponse>(HttpMethod.Post, webhookBaseUrl, "webhooks", secretKey, request);
     }
 
     /// <summary>
     /// Delete a previously registered webhook endpoint
     /// </summary>
-    public Task<(object Response, string Error)> DeleteWebhookAsync(string webhookId, string secretKey)
+    public Task<(object Response, string Error)> DeleteWebhookAsync(string webhookId, string secretKey, string webhookBaseUrl)
     {
-        return SendAsync<object>(HttpMethod.Delete, TabbyDefaults.WebhookManagementUrl, $"webhooks/{Uri.EscapeDataString(webhookId)}", secretKey);
+        return SendAsync<object>(HttpMethod.Delete, webhookBaseUrl, $"webhooks/{Uri.EscapeDataString(webhookId)}", secretKey);
     }
 
     #endregion

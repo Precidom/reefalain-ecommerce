@@ -14,6 +14,7 @@ public record ConfigurationModel : BaseNopModel, ISettingsModel
     public ConfigurationModel()
     {
         CaptureTypeValues = new List<SelectListItem>();
+        ApiRegionValues = new List<SelectListItem>();
     }
 
     #endregion
@@ -25,6 +26,11 @@ public record ConfigurationModel : BaseNopModel, ISettingsModel
     [NopResourceDisplayName("Plugins.Payments.Tabby.Fields.UseSandbox")]
     public bool UseSandbox { get; set; }
     public bool UseSandbox_OverrideForStore { get; set; }
+
+    [NopResourceDisplayName("Plugins.Payments.Tabby.Fields.ApiRegion")]
+    public int ApiRegionId { get; set; }
+    public bool ApiRegionId_OverrideForStore { get; set; }
+    public IList<SelectListItem> ApiRegionValues { get; set; }
 
     [NopResourceDisplayName("Plugins.Payments.Tabby.Fields.PublicKey")]
     public string PublicKey { get; set; }
