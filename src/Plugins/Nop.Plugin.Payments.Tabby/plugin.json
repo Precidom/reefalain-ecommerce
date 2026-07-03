@@ -1,0 +1,11 @@
+{
+  "Group": "Payment methods",
+  "FriendlyName": "Tabby",
+  "SystemName": "Payments.Tabby",
+  "Version": "1.00",
+  "SupportedVersions": [ "4.90" ],
+  "Author": "Your Company",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Payments.Tabby.dll",
+  "Description": "Tabby Buy Now, Pay Later payment gateway integration"
+}
