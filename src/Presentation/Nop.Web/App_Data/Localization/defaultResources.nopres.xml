@@ -18674,7 +18674,6 @@
     <Value><![CDATA[From: {0} <{1}>]]></Value>
   </LocaleResource>
   <LocaleResource Name="Header.SkipNavigation.Text">
-    <Value>Skip navigation</Value>
   </LocaleResource>
   <LocaleResource Name="Homepage">
     <Value>Home page</Value>

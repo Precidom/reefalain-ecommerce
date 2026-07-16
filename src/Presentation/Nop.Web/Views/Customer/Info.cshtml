@@ -157,6 +157,31 @@
                                 <span asp-validation-for="Company"></span>
                             </div>
                         }
+                        @if (Model.NewsletterEnabled && Model.NewsLetterSubscriptions.Count > 0)
+                               {
+                                <div class="inputs newsletter-box">
+                                   <label>@T("Account.SubscribeToNewsletter")</label>
+
+                                       <div class="attributes">
+                                      <ul>
+                                          @for (int i = 0; i < Model.NewsLetterSubscriptions.Count; i++)
+                                         {
+                                 <li>
+                                           <input type="hidden"
+                                           asp-for="NewsLetterSubscriptions[i].TypeId" />
+
+                                          <input type="checkbox"
+                                          asp-for="NewsLetterSubscriptions[i].IsActive" />
+
+                                          <label for="@Html.IdFor(m => m.NewsLetterSubscriptions[i].IsActive)">
+                                             @Model.NewsLetterSubscriptions[i].Name
+                                          </label>
+                                 </li>
+                                          }
+                                      </ul>
+                            </div>
+                </div>
+}
                         @if (Model.DisplayVatNumber)
                         {
                             <div class="inputs">
@@ -325,30 +350,6 @@
                 </section>
             }
 
-            @if (Model.NewsletterEnabled &&  Model.NewsLetterSubscriptions.Count > 0)
-            {
-                <section class="fieldset">
-                    <h2 class="title">
-                        @T("Account.SubscribeToNewsletter")
-                    </h2>
-                    <div class="form-fields">
-                        <div class="inputs">
-                            <div class="attributes">
-                                <ul>
-                                    @for (int i = 0; i < Model.NewsLetterSubscriptions.Count; i++)
-                                    {
-                                        <li>
-                                            <label for="@Html.IdFor(m => m.NewsLetterSubscriptions[i].IsActive)">@Model.NewsLetterSubscriptions[i].Name</label>
-                                            <input type="hidden" asp-for="NewsLetterSubscriptions[i].TypeId" />
-                                            <input class="form-check-input" type="checkbox" asp-for="NewsLetterSubscriptions[i].IsActive" />
-                                        </li>
-                                    }
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            }
             @if (Model.CustomerAttributes.Count > 0)
             {
                 <section class="fieldset">

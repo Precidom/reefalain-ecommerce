@@ -120,41 +120,75 @@
                     }
                 </div>
             </section>
-            @if (Model.CompanyEnabled || Model.DisplayVatNumber)
+            @if (Model.CompanyEnabled || Model.DisplayVatNumber || (Model.NewsletterEnabled && Model.NewsLetterSubscriptions.Count > 0))
+           @if (Model.CompanyEnabled || Model.DisplayVatNumber || (Model.NewsletterEnabled && Model.NewsLetterSubscriptions.Count > 0))
+{
+    <section class="fieldset">
+        <h2 class="title">
+            @T("Account.CompanyDetails")
+        </h2>
+
+        <div class="form-fields">
+
+            @if (Model.CompanyEnabled)
             {
-                <section class="fieldset">
-                    <h2 class="title">
-                        @T("Account.CompanyDetails")
-                    </h2>
-                    <div class="form-fields">
-                        @if (Model.CompanyEnabled)
-                        {
-                            <div class="inputs">
-                                <label asp-for="Company" asp-postfix=":"></label>
-                                <input asp-for="Company" />
-                                @if (Model.CompanyRequired)
-                                {
-                                    <nop-required />
-                                }
-                                <span asp-validation-for="Company"></span>
-                            </div>
-                        }
-                        @if (Model.DisplayVatNumber)
-                        {
-                            <div class="inputs">
-                                <label asp-for="VatNumber" asp-postfix=":"></label>
-                                <input asp-for="VatNumber" />
-                                @if (Model.VatNumberRequired)
-                                {
-                                    <nop-required />
-                                }
-                                <span asp-validation-for="VatNumber"></span>
-                                <span class="vat-note"><em>@T("Account.Fields.VatNumber.Note")</em></span>
-                            </div>
-                        }
-                    </div>
-                </section>
+                <div class="inputs">
+                    <label asp-for="Company" asp-postfix=":"></label>
+                    <input asp-for="Company" />
+                    @if (Model.CompanyRequired)
+                    {
+                        <nop-required />
+                    }
+                    <span asp-validation-for="Company"></span>
+                </div>
             }
+
+            @if (Model.DisplayVatNumber)
+            {
+                <div class="inputs">
+                    <label asp-for="VatNumber" asp-postfix=":"></label>
+                    <input asp-for="VatNumber" />
+                    @if (Model.VatNumberRequired)
+                    {
+                        <nop-required />
+                    }
+                    <span asp-validation-for="VatNumber"></span>
+                    <span class="vat-note">
+                        <em>@T("Account.Fields.VatNumber.Note")</em>
+                    </span>
+                </div>
+            }
+
+            @if (Model.NewsletterEnabled && Model.NewsLetterSubscriptions.Count > 0)
+            {
+                <div class="inputs newsletter-box">
+                      <label>@T("Account.SubscribeToNewsletter")</label>
+
+                       <div class="attributes">
+                          <ul>
+                                @for (int i = 0; i < Model.NewsLetterSubscriptions.Count; i++)
+                                {
+                                   <li>
+                                         <input type="hidden"
+                                             asp-for="NewsLetterSubscriptions[i].TypeId" />
+
+                                         <input class="form-check-input"
+                                                type="checkbox"
+                                                asp-for="NewsLetterSubscriptions[i].IsActive" />
+
+                                         <label asp-for="NewsLetterSubscriptions[i].IsActive">
+                                            @Model.NewsLetterSubscriptions[i].Name
+                                         </label>
+                                  </li>
+                                }
+                         </ul>
+                     </div>
+                </div>
+            }
+
+      </div>
+    </section>
+}
             @if (Model.StreetAddressEnabled ||
                 Model.StreetAddress2Enabled ||
                 Model.ZipPostalCodeEnabled ||
@@ -298,30 +332,7 @@
                     </div>
                 </section>
             }
-            @if (Model.NewsletterEnabled && Model.NewsLetterSubscriptions.Count > 0)
-            {
-                <section class="fieldset">
-                    <h2 class="title">
-                        @T("Account.SubscribeToNewsletter")
-                    </h2>
-                    <div class="form-fields">
-                        <div class="inputs">
-                            <div class="attributes">
-                                <ul>
-                                    @for (int i = 0; i < Model.NewsLetterSubscriptions.Count; i++)
-                                    {
-                                        <li>
-                                            <label asp-for="NewsLetterSubscriptions[i].IsActive">@Model.NewsLetterSubscriptions[i].Name</label>
-                                            <input type="hidden" asp-for="NewsLetterSubscriptions[i].TypeId" />
-                                            <input class="form-check-input" type="checkbox" asp-for="NewsLetterSubscriptions[i].IsActive" />
-                                        </li>
-                                    }
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            }
+           
             @if (Model.CustomerAttributes.Count > 0)
             {
                 <section class="fieldset">

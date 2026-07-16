@@ -1,15 +1,29 @@
 ﻿@model HeaderLinksModel
 @using Nop.Core.Domain.Customers
 @using Nop.Services.Helpers
+@using System.Text.Encodings.Web
 @inject IWebHelper webHelper
 
 <div class="header-links">
     <ul>
+
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksBefore, additionalData = Model })
+
         @if (Model.IsAuthenticated)
         {
-            <li><a href="@Url.RouteUrl(NopRouteNames.General.CUSTOMER_INFO)" class="ico-account">@T("Account.MyAccount")@*@Model.CustomerName*@</a></li>
-            <li><a href="@Url.RouteUrl(NopRouteNames.Standard.LOGOUT)" class="ico-logout">@T("Account.Logout")</a></li>
+            <li>
+                <a href="@Url.RouteUrl(NopRouteNames.General.CUSTOMER_INFO)" class="ico-account">
+                    <i class="fa-solid fa-user"></i>
+                    <span>@T("Account.MyAccount")</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.RouteUrl(NopRouteNames.Standard.LOGOUT)" class="ico-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>@T("Account.Logout")</span>
+                </a>
+            </li>
         }
         else
         {
@@ -19,77 +33,111 @@
 
             @if (Model.RegistrationType != UserRegistrationType.Disabled)
             {
-                <li><a href="@Url.RouteUrl(NopRouteNames.Standard.REGISTER, new { returnUrl })" class="ico-register">@T("Account.Register")</a></li>
+                <li>
+                    <a href="@Url.RouteUrl(NopRouteNames.Standard.REGISTER, new { returnUrl })" class="ico-register">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>@T("Account.Register")</span>
+                    </a>
+                </li>
             }
-            <li><a href="@Url.RouteUrl(NopRouteNames.General.LOGIN, new { returnUrl })" class="ico-login">@T("Account.Login")</a></li>
+
+            <li>
+                <a href="@Url.RouteUrl(NopRouteNames.General.LOGIN, new { returnUrl })" class="ico-login">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>@T("Account.Login")</span>
+                </a>
+            </li>
         }
+
         @if (Model.AllowPrivateMessages)
         {
             <li>
                 <a href="@Url.RouteUrl(NopRouteNames.Standard.PRIVATE_MESSAGES, new { tab = "" })" class="ico-inbox">
+                    <i class="fa-solid fa-envelope"></i>
                     <span class="inbox-label">@T("PrivateMessages.Inbox")</span>
                     <span class="inbox-unread">@Model.UnreadPrivateMessages</span>
                 </a>
             </li>
         }
+
         @if (Model.WishlistEnabled)
         {
             <li>
                 <a href="@Url.RouteUrl(NopRouteNames.General.WISHLIST)" class="ico-wishlist">
+                    <i class="fa-solid fa-heart"></i>
                     <span class="wishlist-label">@T("Wishlist")</span>
-                    <span class="wishlist-qty">@T("Wishlist.HeaderQuantity", Model.WishlistItems)</span>
+                    <span class="wishlist-qty">@Model.WishlistItems</span>
                 </a>
             </li>
         }
+
         @if (Model.ShoppingCartEnabled)
         {
             <li id="topcartlink">
                 <a href="@Url.RouteUrl(NopRouteNames.General.CART)" class="ico-cart">
-                    <span class="cart-label">@T(NopRouteNames.General.CART)</span>
-                    <span class="cart-qty">@T("ShoppingCart.HeaderQuantity", Model.ShoppingCartItems)</span>
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-label">@T("ShoppingCart")</span>
+                    <span class="cart-qty">@Model.ShoppingCartItems</span>
                 </a>
             </li>
         }
+
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksAfter, additionalData = Model })
+
     </ul>
+
     @if (Model.AllowPrivateMessages && !string.IsNullOrEmpty(Model.AlertMessage))
     {
-        //new private message notification
         <script asp-location="Footer">
-            $(function() {
+            $(function () {
                 displayPopupNotification('@Html.Raw(JavaScriptEncoder.Default.Encode(Model.AlertMessage))', 'success', false);
             });
         </script>
     }
+
     @if (Model.ShoppingCartEnabled)
     {
         <script asp-location="Footer">
-            $(function() {
+            $(function () {
+
                 $('.header-upper').on({
-                    focus: function(){
+
+                    focus: function () {
                         $('#flyout-cart').addClass('active');
                     },
-                    focusout: function() {
-                        setTimeout(function() {
+
+                    focusout: function () {
+                        setTimeout(function () {
                             if (!$('#topcartlink, #flyout-cart').find(':focus').length) {
                                 $('#flyout-cart').removeClass('active');
                             }
-                        }, 0)
+                        }, 0);
                     },
-                    mouseenter: function() {
+
+                    mouseenter: function () {
                         $('#flyout-cart').addClass('active');
                     },
-                    mouseleave: function() {
+
+                    mouseleave: function () {
                         $('#flyout-cart').removeClass('active');
                     }
+
                 }, '#topcartlink, #flyout-cart');
 
                 var localized_data = {
                     AjaxCartFailure: "@T("AjaxCart.Failure")"
                 };
 
-                AjaxCart.init(@Model.UsePopupNotifications.ToString().ToLowerInvariant(), '.header-links .cart-qty', '.header-links .wishlist-qty', '#flyout-cart', localized_data);
+                AjaxCart.init(
+                    @Model.UsePopupNotifications.ToString().ToLowerInvariant(),
+                    '.header-links .cart-qty',
+                    '.header-links .wishlist-qty',
+                    '#flyout-cart',
+                    localized_data
+                );
+
             });
         </script>
     }
+
 </div>

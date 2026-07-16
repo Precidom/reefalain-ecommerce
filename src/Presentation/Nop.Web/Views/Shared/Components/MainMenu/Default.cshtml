@@ -9,7 +9,7 @@
 
 
 <nav class="menu-container menu-dropdown">
-    <div id="menu-@Model.Id" class="menu__toggle" role="button">@Model.Name</div>
+    
     <div role="menu" class="menu @Model.CssClass" aria-labelledby="menu-@Model.Id">
         @foreach (var menuItem in Model.Items)
         {
