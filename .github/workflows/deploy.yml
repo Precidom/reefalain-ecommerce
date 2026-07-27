@@ -1,0 +1,19 @@
+name: Deploy reefalain
+
+on:
+  push:
+    branches:
+      - reefalain-4.90.4
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Vultr server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            bash ~/repos/reefalain/deploy.sh
